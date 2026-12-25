@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">My AI Agent</string>
+    <string name="ime_name">AI Agent Keyboard</string>
+    <string name="accessibility_desc">ভয়েস কমান্ড দিয়ে ফোনের স্ক্রিন, কিবোর্ড ও অ্যাপ কন্ট্রোল করার সার্ভিস।</string>
+</resources>
