@@ -23,7 +23,11 @@ jobs:
         run: |
           mkdir -p build_src
           unzip -o "MyAiAgent-v3 (1).zip" -d build_src
-          grep -rn "vosk-model" build_src/ || true
+             mkdir -p build_src/app/src/main/assets/vosk-model
+            curl -fL --retry 3 -o vosk.zip https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip
+            unzip -q vosk.zip -d vosk_tmp
+          cp -r vosk_tmp/vosk-model-small-en-in-0.4/* build_src/app/src/main/assets/vosk-model/
+   
       
       - name: Build Debug APK
         run: |
