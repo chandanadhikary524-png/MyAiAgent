@@ -27,7 +27,8 @@ jobs:
             curl -fL --retry 3 -o vosk.zip https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip
             unzip -q vosk.zip -d vosk_tmp
           cp -r vosk_tmp/vosk-model-small-en-in-0.4/* build_src/app/src/main/assets/vosk-model/
-   
+          grep -rl "gemini-2.5-flash" build_src/ | xargs -r sed -i 's/gemini-2.5-flash/gemini-3.5-flash-lite/g'
+      
       
       - name: Build Debug APK
         run: |
