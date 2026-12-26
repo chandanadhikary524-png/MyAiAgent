@@ -23,7 +23,8 @@ jobs:
         run: |
           mkdir -p build_src
           unzip -o "MyAiAgent-v3 (1).zip" -d build_src
-
+          grep -rn "vosk-model" build_src/ || true
+      
       - name: Build Debug APK
         run: |
           PROJECT_DIR=$(find build_src -maxdepth 3 -name "settings.gradle*" -printf '%h\n' | head -n 1)
